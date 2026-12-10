@@ -66,7 +66,7 @@
 
 Omise (now Opn Payments, part of Opn) is a Southeast Asian online payment gateway serving Thailand, Japan, and Singapore. Its REST API lets developers accept card payments and local methods - PromptPay, TrueMoney, internet and mobile banking, installments, and QR wallets - through Charges, Tokens, Sources, and Customers, plus Refunds, Disputes, Transfers, Recipients, Schedules, Links, and Events/webhooks. Card data is tokenized on a separate PCI-scoped vault host. The company rebranded from Omise to Opn in 2022; the API keeps the api.omise.co and vault.omise.co hosts.
 
-**Areas:** Payments · Payment Gateway · Thailand · Southeast Asia · Charges · Tokens · Sources · PromptPay · Cards · Fintech
+**Areas:** Payments · Payment Gateway · Thailand · Southeast Asia · Charges · Tokens · Sources · Prompt Pay · Cards · Fintech
 
 ## Omise on APIs.io
 
@@ -92,11 +92,50 @@ Everything profiled for Omise is published on APIs.io rather than in this reposi
 
 Each property below is a page on APIs.io carrying the machine-readable artifact and what it says.
 
+#### AsyncAPI (1)
+
+Event-driven and webhook contracts.
+
+- [Omise Webhooks](https://apis.io/asyncapis/omise/omise-webhooks/)
+
 #### Agentic access (1)
 
 Which operations an agent can call, which act, and which need a human in the loop.
 
 - [Omise Agentic Access](https://apis.io/agentic-access/omise/omise-agentic-access/)
+
+#### JSON Schema (22)
+
+The data models the API reads and writes.
+
+- [Account](https://apis.io/schemas/omise/omise-account/)
+- [Balance](https://apis.io/schemas/omise/omise-balance/)
+- [Card](https://apis.io/schemas/omise/omise-card/)
+- [CardInput](https://apis.io/schemas/omise/omise-card-input/)
+- [Charge](https://apis.io/schemas/omise/omise-charge/)
+- [ChargeCreate](https://apis.io/schemas/omise/omise-charge-create/)
+- [Customer](https://apis.io/schemas/omise/omise-customer/)
+- [CustomerInput](https://apis.io/schemas/omise/omise-customer-input/)
+- [Deleted](https://apis.io/schemas/omise/omise-deleted/)
+- [Dispute](https://apis.io/schemas/omise/omise-dispute/)
+- [Event](https://apis.io/schemas/omise/omise-event/)
+- [Link](https://apis.io/schemas/omise/omise-link/)
+- [List](https://apis.io/schemas/omise/omise-list/)
+- [Recipient](https://apis.io/schemas/omise/omise-recipient/)
+- [RecipientInput](https://apis.io/schemas/omise/omise-recipient-input/)
+- [Refund](https://apis.io/schemas/omise/omise-refund/)
+- [Schedule](https://apis.io/schemas/omise/omise-schedule/)
+- [ScheduleInput](https://apis.io/schemas/omise/omise-schedule-input/)
+- [Source](https://apis.io/schemas/omise/omise-source/)
+- [SourceCreate](https://apis.io/schemas/omise/omise-source-create/)
+- [Token](https://apis.io/schemas/omise/omise-token/)
+- [Transfer](https://apis.io/schemas/omise/omise-transfer/)
+
+#### JSON-LD (1)
+
+Linked-data contexts for the provider's vocabulary.
+
+- [Omise Context](https://apis.io/jsonld/omise/omise-context/)
 
 #### Collections (14)
 
@@ -117,12 +156,20 @@ Postman and Open Collection request collections.
 - [Omise (Opn Payments) Account Tokens API](https://apis.io/collections/omise/open-omise-tokens-api/)
 - [Omise (Opn Payments) Account Transfers API](https://apis.io/collections/omise/open-omise-transfers-api/)
 
-#### Security (2)
+#### Governance rules (1)
+
+Spectral rulesets for the provider's contracts.
+
+- [Omise API Rules](https://apis.io/rules/omise/omise-rules/)
+
+#### Security (4)
 
 Authentication, trust centre, and vulnerability disclosure.
 
 - [Omise Authentication](https://apis.io/security/omise/omise-authentication/)
 - [Omise Domain Security](https://apis.io/security/omise/omise-domain-security/)
+- [Omise Trust Center](https://apis.io/security/omise/omise-trust-center/)
+- [Omise Vulnerability Disclosure](https://apis.io/security/omise/omise-vulnerability-disclosure/)
 
 #### Plans and pricing (1)
 
@@ -148,23 +195,29 @@ Links to the company's own pages. This repository publishes no copy of their spe
 
 - [Website](https://www.omise.co)
 - [Documentation](https://docs.omise.co)
+- [Getting started](https://docs.omise.co/en/docs/international)
+- [Support](https://omise.co/th/contact-support)
+- [Changelog](https://docs.omise.co/en/release-notes/international)
 - [Blog](https://www.omise.co/blog)
+- [Compliance](https://docs.omise.co/security-overview)
+- [Terms of service](https://docs.omise.co/terms)
 - [GitHub](https://github.com/omise)
+- [Status](https://status.omise.co)
 
 ## API Evangelist rating
 
-**Kin Score 26.2** — thin · rubric 0.24.0 · scored 2026-10-17
+**Kin Score 28.8** — thin · rubric 0.30.0 · scored 2026-12-05
 
 | Facet | Score |
 |---|---|
 | Discoverability | 66.1 |
-| Contract quality | 50.5 |
-| Contract governance | 0.0 |
-| Operational transparency | 7.9 |
+| Contract quality | 57.7 |
+| Contract governance | 13.6 |
+| Operational transparency | 9.5 |
 | Developer ergonomics | 32.1 |
-| Access clarity | 7.9 |
+| Access clarity | 6.4 |
 
-**Agent readiness 19.6** — agent-aware
+**Agent readiness 30.2** — agent-ready
 
 | Agent-readiness dimension | Result |
 |---|---|
@@ -174,8 +227,8 @@ Links to the company's own pages. This repository publishes no copy of their spe
 | MCP Server | — |
 | Auth Clarity | bearer (partial credit) |
 | Idempotency | — |
-| Error Semantics | — |
-| OpenAPI Examples | — |
+| Error Semantics | verified |
+| OpenAPI Examples | verified |
 | Rate Limit Signal | derived (partial credit) |
 | Event Surface Described | — |
 | Agent Skills | — |
@@ -187,8 +240,15 @@ Links to the company's own pages. This repository publishes no copy of their spe
 | Protected Resource Metadata | — |
 | Dynamic Client Registration | — |
 | Agentic Commerce | — |
+| Pagination Ratio | — |
+| Operation Distinctiveness | distinct |
+| MCP Tool Quality | na |
+| Onboarding Descriptor | — |
+| Dns Aid Index | na |
+| Markdown Negotiation | na |
+| Unattended Agent Grants | na |
 
-**Regulatory alignment 10.7** — Payments
+**Regulatory alignment 5.4** — Payments
 
 The rubric is published at [github.com/api-evangelist/kin-score](https://github.com/api-evangelist/kin-score). The per-check breakdown behind these numbers — which checks were earned, partial or missed — along with score history and how this provider compares to its peers, is available at [apis.io/providers/omise/](https://apis.io/providers/omise/).
 
